@@ -182,15 +182,13 @@ struct Objeto {
 
             Ponto3D a = pontosVisao[static_cast<size_t>(aresta.first)];
             Ponto3D b = pontosVisao[static_cast<size_t>(aresta.second)];
-            if (!Clipping::Volumetrico::recortarReta(a, b, larguraJanela,
-                                                      alturaJanela, distancia))
+            if (!Clipping::Volumetrico::recortarReta(a, b, larguraJanela, alturaJanela, distancia))
                 continue;
 
             double wa = 0.0, wb = 0.0;
             const Ponto3D pa = mper.aplicarHomogeneo(a, wa);
             const Ponto3D pb = mper.aplicarHomogeneo(b, wb);
-            linhasSCN.emplace_back(scn2D * QPointF(pa.x, pa.y),
-                                   scn2D * QPointF(pb.x, pb.y));
+            linhasSCN.emplace_back(scn2D * QPointF(pa.x, pa.y), scn2D * QPointF(pb.x, pb.y));
         }
     }
 };

@@ -24,7 +24,6 @@ void AreaVisualizacao::paintEvent(QPaintEvent *) {
     if (!displayFile) return;
 
     painter.save();
-    painter.setClipRect(viewport.retangulo(), Qt::IntersectClip);
 
     // Transformada de viewport: SCN -> pixels (já calculada em Viewport::definir)
     const Matriz &vp = viewport.matriz();
@@ -77,7 +76,6 @@ void AreaVisualizacao::paintEvent(QPaintEvent *) {
         }
     }
 
-    painter.restore();
     painter.setRenderHint(QPainter::Antialiasing, true);
     painter.setPen(QPen(darkGray, 1));
     painter.setBrush(NoBrush);

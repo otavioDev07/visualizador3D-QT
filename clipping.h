@@ -93,19 +93,16 @@ constexpr double Z_MINIMO = 1e-3;
 
 inline bool pontoDentro(const Ponto3D& p, double largura, double altura, double d)
 {
-    if (p.z < Z_MINIMO || d <= 0.0)
-        return false;
+    if (p.z < Z_MINIMO || d <= 0.0) return false;
 
     const double limiteX = p.z * (largura * 0.5) / d;
     const double limiteY = p.z * (altura  * 0.5) / d;
-    return p.x >= -limiteX && p.x <= limiteX &&
-           p.y >= -limiteY && p.y <= limiteY;
+    return p.x >= -limiteX && p.x <= limiteX && p.y >= -limiteY && p.y <= limiteY;
 }
 
 // Liang-Barsky generalizado
 inline bool recortarReta(Ponto3D& a, Ponto3D& b,double largura, double altura, double d){
-    if (d <= 0.0 || largura <= 0.0 || altura <= 0.0)
-        return false;
+    if (d <= 0.0 || largura <= 0.0 || altura <= 0.0) return false;
 
     const double fatorX = (largura * 0.5) / d;
     const double fatorY = (altura  * 0.5) / d;
@@ -147,7 +144,7 @@ inline bool recortarReta(Ponto3D& a, Ponto3D& b,double largura, double altura, d
     a = Ponto3D(originalA.x + inicio * direcao.x, originalA.y + inicio * direcao.y, originalA.z + inicio * direcao.z);
     b = Ponto3D(originalA.x + fim * direcao.x, originalA.y + fim * direcao.y, originalA.z + fim * direcao.z);
 
-    // Protege a divisão perspectiva contra arredondamento na interseção.
+    // protege a divisão perspectiva contra arredondamento na interseção.
     a.z = std::max(a.z, Z_MINIMO);
     b.z = std::max(b.z, Z_MINIMO);
     return true;
